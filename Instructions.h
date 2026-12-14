@@ -177,6 +177,9 @@ inline void jumpnv(Pc& pc, flags& flag, uint8_t oper1){
 }
 
 inline void call(Memory& ram, Pc& pc, Sp& sp, uint8_t oper1){
+    if(sp.read() < 192){
+        throw overflow_error("Stack overflow");
+    }
     uint8_t return_adr = pc.read();
     ram.write(sp.read(), return_adr);
     sp.decrement();
@@ -184,12 +187,18 @@ inline void call(Memory& ram, Pc& pc, Sp& sp, uint8_t oper1){
 }
 
 inline void ret(Memory& ram, Pc& pc, Sp& sp){
+    if(sp.read() == 255){
+        throw underflow_error("Stack underflow");
+    }
     sp.increment();
     uint8_t ret_address = ram.read(sp.read());
     pc.write(ret_address);
 }
 
 inline void push(Memory& meme, Reg& reg, Sp& sp, uint8_t oper1){
+    if(sp.read() < 192){
+        throw overflow_error("Stack overflow");
+    }
     size_t adr = oper1;
     uint8_t value = reg.read(adr);
     meme.write(sp.read(), value);
@@ -197,6 +206,9 @@ inline void push(Memory& meme, Reg& reg, Sp& sp, uint8_t oper1){
 }
 
 inline void pop(Memory& meme, Reg& reg, Sp& sp, uint8_t oper1){
+    if(sp.read() == 255){
+        throw underflow_error("Stack underflow");
+    }
     sp.increment();
     uint8_t value = meme.read(sp.read());
     reg.write(oper1, value);
