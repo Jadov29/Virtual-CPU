@@ -1,5 +1,0 @@
-VCPU.exe
-VCPU-x86_64-*
-ISA.cpp
-.vscode/
-.gitignore
