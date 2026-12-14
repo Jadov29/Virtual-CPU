@@ -87,11 +87,11 @@ class Cpu{
                     break;
 
                 case Opcode::ADD:
-                    add(reg, alu, inst_set.opr1, inst_set.opr2);
+                    add(reg, alu, flag, inst_set.opr1, inst_set.opr2);
                     break;
 
                 case Opcode::SUB:
-                    sub(reg, alu, inst_set.opr1, inst_set.opr2);
+                    sub(reg, alu, flag, inst_set.opr1, inst_set.opr2);
                     break;
 
                 case Opcode::INC:
@@ -99,7 +99,7 @@ class Cpu{
                     break;
 
                 case Opcode::DEC:
-                    decrement(reg, alu, inst_set.opr1);
+                    decrement(reg, alu, flag, inst_set.opr1);
                     break;
 
                 case Opcode::CMP:
