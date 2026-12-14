@@ -27,8 +27,8 @@ class Cpu{
         Cpu() : halted{false} {}
 
         void load_program (const vector<uint8_t>& program){
-            if(program.size() > 256){
-                throw length_error("program exceeds 256 bytes limit");
+            if(program.size() > 192){
+                throw length_error("program exceeds 192 bytes limit");
             }
 
             for(size_t i = 0; i < program.size(); i++){

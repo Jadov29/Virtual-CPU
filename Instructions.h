@@ -31,23 +31,68 @@ inline void load(Memory& ram, Reg& reg, uint8_t oper1, uint8_t oper2){
 inline void store(Memory& ram, Reg& reg, uint8_t oper1, uint8_t oper2){
     size_t src_reg = static_cast<size_t>(oper1);
     size_t dest_adr = static_cast<size_t>(oper2);
+    if( dest_adr >= 192){
+        throw out_of_range("Cannot write to reserved stack memory");
+    }
     uint8_t value_to_move = reg.read(src_reg);
     ram.write(dest_adr, value_to_move);
 }
 
-inline void add(Reg& reg, Alu& alu, uint8_t oper1, uint8_t oper2){
+inline void add(Reg& reg, Alu& alu, flags& flag, uint8_t oper1, uint8_t oper2){
     size_t val1_index = oper1;
     size_t val2_index = oper2;
     uint8_t val1 = reg.read(val1_index);
     uint8_t val2 = reg.read(val2_index);
+    int16_t res = static_cast<int8_t>(val1) + static_cast<int8_t>(val2);
+    if(res > 127 || res < -128){
+        flag.set_overflow(true);
+    }else{
+        flag.set_overflow(false);
+    }
+    if((val1 + val2) > 255){
+        flag.set_carry(true);
+    }else{
+        flag.set_carry(false);
+    }
+    if(static_cast<int8_t>(val1 + val2) < 0){
+        flag.set_negative(true);
+    }else{
+        flag.set_negative(false);
+    }
+    if((static_cast<uint8_t>(val1 + val2)) == 0){
+        flag.set_zero(true);
+    }else{
+        flag.set_zero(false);
+    }
     reg.write(val1_index, (alu.add(val1, val2)));
 }
 
-inline void sub(Reg& reg, Alu& alu, uint8_t oper1, uint8_t oper2){
+inline void sub(Reg& reg, Alu& alu, flags& flag, uint8_t oper1, uint8_t oper2){
     size_t val1_index = oper1;
     size_t val2_index = oper2;
     uint8_t val1 = reg.read(val1_index);
     uint8_t val2 = reg.read(val2_index);
+    int16_t res = static_cast<int8_t>(val1) - static_cast<int8_t>(val2);
+    if(res > 127 || res < -128){
+        flag.set_overflow(true);
+    }else{
+        flag.set_overflow(false);
+    }
+    if((val1 - val2) < 0){
+        flag.set_carry(true);
+    }else{
+        flag.set_carry(false);
+    }
+    if(static_cast<int8_t>(val1 - val2) < 0){
+        flag.set_negative(true);
+    }else{
+        flag.set_negative(false);
+    }
+    if((static_cast<uint8_t>(val1 - val2)) == 0){
+        flag.set_zero(true);
+    }else{
+        flag.set_zero(false);
+    }
     reg.write(val1_index, (alu.sub(val1, val2)));
 }
 
@@ -57,9 +102,18 @@ inline void increment(Reg& reg, Alu& alu, uint8_t oper1){
     reg.write(val1_index, (alu.increment(val1)));
 }
 
-inline void decrement(Reg& reg, Alu& alu, uint8_t oper1){
+inline void decrement(Reg& reg, Alu& alu, flags& flag, uint8_t oper1){
     size_t val1_index = oper1;
     uint8_t val1 = reg.read(val1_index);
+
+    uint8_t result = alu.decrement(val1);
+    int16_t signed_result = static_cast<int8_t>(val1) - 1;
+
+    flag.set_overflow(signed_result > 127 || signed_result < -128);
+    flag.set_carry((val1 - 1) < 0);
+    flag.set_negative(static_cast<int8_t>(val1) < 0);
+    flag.set_zero(result == 0);
+
     reg.write(val1_index, (alu.decrement(val1)));
 }
 
