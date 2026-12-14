@@ -1,5 +1,4 @@
 #include "Opcode.h"
-#include "HWC.h"
 #include <cstdint>
 #include <stdexcept>
 #include <iostream>
@@ -125,47 +124,6 @@ inline void b_shiftR(Alu& alu, Reg& reg, uint8_t oper1, size_t n1){
     reg.write(val1_index, result);
 }
 
-inline void b_and(Alu& alu, Reg& reg, uint8_t oper1, uint8_t oper2){
-    size_t val1_index = oper1;
-    size_t val2_index = oper2;
-    uint8_t val1 = reg.read(val1_index);
-    uint8_t val2 = reg.read(val2_index);
-    uint8_t result = alu.bit_and(val1, val2);
-    reg.write(val1_index, result);
-}
-
-inline void b_or(Alu& alu, Reg& reg, uint8_t oper1, uint8_t oper2){
-    size_t val1_index = oper1;
-    size_t val2_index = oper2;
-    uint8_t val1 = reg.read(val1_index);
-    uint8_t val2 = reg.read(val2_index);
-    uint8_t result = alu.bit_or(val1, val2);
-    reg.write(val1_index, result);
-}
-
-inline void b_xor(Alu& alu, Reg& reg, uint8_t oper1, uint8_t oper2){
-    size_t val1_index = oper1;
-    size_t val2_index = oper2;
-    uint8_t val1 = reg.read(val1_index);
-    uint8_t val2 = reg.read(val2_index);
-    uint8_t result = alu.bit_xor(val1, val2);
-    reg.write(val1_index, result);
-}
-
-inline void b_not(Alu& alu, Reg& reg, uint8_t oper1, uint8_t oper2){
-    size_t val1_index = oper1;
-    uint8_t val1 = reg.read(val1_index);
-    uint8_t result = alu.bit_not(val1);
-    reg.write(val1_index, result);
-}
-
-inline void b_shiftL(Alu& alu, Reg& reg, uint8_t oper1, size_t n1){
-    size_t val1_index = oper1;
-    uint8_t val1 = reg.read(val1_index);
-    uint8_t result = alu.left_shift(val1, n1);
-    reg.write(val1_index, result);
-}
-
 inline void jump(Pc& pc, uint8_t oper1){
     pc.write(oper1);
 }
@@ -212,7 +170,7 @@ inline void jumpv(Pc& pc, flags& flag, uint8_t oper1){
     }
 }
 
-inline void jumpv(Pc& pc, flags& flag, uint8_t oper1){
+inline void jumpnv(Pc& pc, flags& flag, uint8_t oper1){
     if(!flag.get_overflow()){
         pc.write(oper1);
     }

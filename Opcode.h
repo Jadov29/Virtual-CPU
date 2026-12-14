@@ -57,7 +57,7 @@ uint8_t instruction_size(Opcode op){
                         return 1;
                 case Opcode::HLT:
                         return 1;
-                case Opcode::MOV:
+                case Opcode::MOV: 
                         return 3;
                 case Opcode::LDI:
                         return 3;
@@ -67,7 +67,7 @@ uint8_t instruction_size(Opcode op){
                         return 3;
 
 
-                case Opcode::ADD:
+                case Opcode::ADD: 
                         return 3;
                 case Opcode::SUB:
                         return 3; 
