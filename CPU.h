@@ -95,7 +95,7 @@ class Cpu{
                     break;
 
                 case Opcode::INC:
-                    increment(reg, alu, inst_set.opr1);
+                    increment(reg, alu, flag, inst_set.opr1);
                     break;
 
                 case Opcode::DEC:
@@ -107,28 +107,28 @@ class Cpu{
                     break;
 
                 case Opcode::AND:
-                    b_and(alu, reg, inst_set.opr1, inst_set.opr2);
+                    b_and(alu, reg, flag, inst_set.opr1, inst_set.opr2);
                     break;
 
                 case Opcode::OR:
-                    b_or(alu, reg, inst_set.opr1, inst_set.opr2);
+                    b_or(alu, reg, flag, inst_set.opr1, inst_set.opr2);
                     break;
 
                 case Opcode::XOR:
-                    b_xor(alu, reg, inst_set.opr1, inst_set.opr2);
+                    b_xor(alu, reg, flag, inst_set.opr1, inst_set.opr2);
                     break;
 
 
                 case Opcode::NOT:
-                    b_not(alu, reg, inst_set.opr1);
+                    b_not(alu, reg, flag, inst_set.opr1);
                     break;
 
                 case Opcode::SHL:
-                    b_shiftL(alu, reg, inst_set.opr1, inst_set.opr2);
+                    b_shiftL(alu, reg, flag, inst_set.opr1, inst_set.opr2);
                     break;
 
                 case Opcode::SHR:
-                    b_shiftR(alu, reg, inst_set.opr1, inst_set.opr2);
+                    b_shiftR(alu, reg, flag, inst_set.opr1, inst_set.opr2);
                     break;
 
                 case Opcode::JMP:
